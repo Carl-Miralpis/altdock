@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 960 785" fill="none">
+  <defs>
+    <linearGradient id="altdock-a" x1="150" y1="0" x2="580" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="rgb(63, 145, 137)"/>
+      <stop offset="0.55" stop-color="rgb(63, 145, 137)"/>
+      <stop offset="1" stop-color="rgb(63, 145, 137)"/>
+    </linearGradient>
+    <linearGradient id="altdock-d" x1="0" y1="237" x2="0" y2="795"
+        gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="rgb(112, 118, 127)"/>
+      <stop offset="1" stop-color="rgb(100, 106, 115)"/>
+    </linearGradient>
+    <mask id="altdock-gap" maskUnits="userSpaceOnUse" x="40" y="30" width="960" height="785">
+      <rect x="40" y="30" width="960" height="785" fill="#fff"/>
+      <path d="M385 98L578 497L570 535L545 572L510 598L480 612L215 712L183 793L62 793Z" fill="#000" stroke="#000" stroke-width="92"
+        stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#altdock-gap)">
+    <path d="M432 71H915A44 44 0 0 1 959 115V560A40 40 0 0 1 919 600" stroke="rgb(82, 88, 96)"
+      stroke-width="42"/>
+    <path d="M462 161H835A36 36 0 0 1 871 197V340" stroke="rgb(92, 98, 107)"
+      stroke-width="42"/>
+    <path fill="url(#altdock-d)" fill-rule="evenodd" d="M354.48 237H640A255 279 0 0 1 640 795H600ZM503.92 325H640A167 191 0 0 1 670.6 703.8Z"/>
+  </g>
+  <path fill="url(#altdock-a)" fill-rule="evenodd" d="M385 98L578 497L570 535L545 572L510 598L480 612L215 712L183 793L62 793ZM387 337L472 520L270 598Z"/>
+</svg>

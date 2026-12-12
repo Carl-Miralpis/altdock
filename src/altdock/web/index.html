@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>altdock</title>
+  <link rel="icon" type="image/png" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" height="30" aria-hidden="true" focusable="false" viewBox="40 30 960 785" fill="none">
+  <defs>
+    <linearGradient id="altdock-a" x1="150" y1="0" x2="580" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="rgb(63, 145, 137)"/>
+      <stop offset="0.55" stop-color="rgb(63, 145, 137)"/>
+      <stop offset="1" stop-color="rgb(63, 145, 137)"/>
+    </linearGradient>
+    <linearGradient id="altdock-d" x1="0" y1="237" x2="0" y2="795" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="rgb(112, 118, 127)"/>
+      <stop offset="1" stop-color="rgb(100, 106, 115)"/>
+    </linearGradient>
+    <mask id="altdock-gap" maskUnits="userSpaceOnUse" x="40" y="30" width="960" height="785">
+      <rect x="40" y="30" width="960" height="785" fill="#fff"/>
+      <path d="M385 98L578 497L570 535L545 572L510 598L480 612L215 712L183 793L62 793Z" fill="#000" stroke="#000" stroke-width="92" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#altdock-gap)">
+    <path d="M432 71H915A44 44 0 0 1 959 115V560A40 40 0 0 1 919 600" stroke="rgb(82, 88, 96)" stroke-width="42"/>
+    <path d="M462 161H835A36 36 0 0 1 871 197V340" stroke="rgb(92, 98, 107)" stroke-width="42"/>
+    <path fill="url(#altdock-d)" fill-rule="evenodd" d="M354.48 237H640A255 279 0 0 1 640 795H600ZM503.92 325H640A167 191 0 0 1 670.6 703.8Z"/>
+  </g>
+  <path fill="url(#altdock-a)" fill-rule="evenodd" d="M385 98L578 497L570 535L545 572L510 598L480 612L215 712L183 793L62 793ZM387 337L472 520L270 598Z"/>
+</svg>
+      <span class="wordmark">altdock</span>
+    </div>
+
+    <div id="pill" class="pill idle" role="status">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span id="pill-text">Connecting…</span>
+      <span id="pill-detail" class="pill-detail mono"></span>
+    </div>
+
+    <div class="grow"></div>
+
+    <div class="topbar-actions">
+      <button id="start" class="btn primary">Start selected</button>
+      <button id="stop" class="btn danger" disabled>Stop all</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="privacy" class="btn toggle" type="button" aria-pressed="false" title="Hide account names, avatars and file paths on screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+        <span>Privacy mode</span>
+      </button>
+      <button id="theme" class="btn toggle theme" type="button" title="Switch between dark and light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <span id="theme-label">Light mode</span>
+      </button>
+      <button id="quit" class="btn ghost" title="Close the clients altdock started and exit altdock. Closing this window alone leaves altdock running.">Quit</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Sections">
+      <a id="nav-accounts" class="nav-link" href="#accounts">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Accounts</span>
+        <span id="nav-count" class="nav-count mono"></span>
+      </a>
+      <a id="nav-windows" class="nav-link" href="#windows">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Windows</span>
+      </a>
+      <a id="nav-performance" class="nav-link" href="#performance">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <span>Performance</span>
+      </a>
+      <a id="nav-alerts" class="nav-link" href="#alerts">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span>Discord alerts</span>
+      </a>
+      <a id="nav-activity" class="nav-link" href="#activity">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+        <span>Activity</span>
+      </a>
+    </nav>
+
+    <main id="main" class="main" tabindex="-1">
+
+      <!-- Accounts -->
+      <section id="view-accounts" class="view accounts-view" aria-labelledby="h-accounts">
+        <h1 id="h-accounts" tabindex="-1">Accounts</h1>
+
+        <div class="panel launch">
+          <div class="panel-head">
+            <h2>Launch settings</h2>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span class="field-label">Place ID</span>
+              <input id="place" type="text" class="mono" inputmode="numeric" autocomplete="off" placeholder="Number from roblox.com/games/…">
+            </label>
+            <label class="field">
+              <span class="field-label">Server</span>
+              <select id="server-mode">
+                <option value="any">Any server</option>
+                <option value="same">Rejoin the same server</option>
+                <option value="private">Private server</option>
+              </select>
+            </label>
+            <label id="private-label" class="field wide hidden">
+              <span class="field-label">Private server link</span>
+              <input id="private-server" type="text" class="mono" autocomplete="off" spellcheck="false" placeholder="https://www.roblox.com/share?code=…&amp;type=Server">
+            </label>
+            <label class="field">
+              <span class="field-label">Keep-alive interval (minutes)</span>
+              <input id="ka" type="number" class="mono" min="0" max="240" step="1" aria-describedby="ka-help">
+              <span id="ka-help" class="field-help">0 turns keep-alive off.</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Keep-alive key</span>
+              <select id="kaaction">
+                <option value="space">Space bar (recommended)</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="custom">Custom key…</option>
+              </select>
+            </label>
+            <label id="kacustom-label" class="field hidden">
+              <span class="field-label">Custom key</span>
+              <input id="kacustom" type="text" class="mono" maxlength="5" autocomplete="off" spellcheck="false" placeholder="A letter or digit">
+            </label>
+          </div>
+
+          <div class="options">
+            <label class="check"><input id="leave" type="checkbox"><span>Leave clients open when stopping</span></label>
+            <label class="check"><input id="resume" type="checkbox"><span>Resume this selection when altdock starts</span></label>
+            <label class="check"><input id="autostart" type="checkbox" aria-describedby="autostart-note"><span>Start altdock with Windows</span></label>
+          </div>
+          <p id="autostart-note" class="note"></p>
+          <p class="note">Keep altdock open while you play. Roblox only allows several clients at once while altdock holds its lock, and closes the extras when altdock stops.</p>
+        </div>
+
+        <div class="panel flush accounts-panel">
+          <div class="panel-head padded">
+            <h2>Saved accounts</h2>
+            <div class="head-tools">
+              <span id="loginmsg" class="note inline" role="status"></span>
+              <div class="seg" role="group" aria-label="How to show the accounts">
+                <button id="view-list" class="seg-btn" type="button" aria-pressed="true">List</button>
+                <button id="view-cards" class="seg-btn" type="button" aria-pressed="false">Cards</button>
+              </div>
+              <button id="select-all" class="btn" type="button" title="Select every account that has a stored session, from the top down">Select all</button>
+              <button id="add" class="btn">Add account…</button>
+            </div>
+          </div>
+          <p class="note order-hint">Drag the handle at the start of a row or card, or focus it and press the up or down arrow key, to arrange the accounts. They start in this order.</p>
+          <div id="account-area">
+            <div class="table-wrap" role="region" aria-label="Saved accounts" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-grip"><span class="sr-only">Reorder</span></th>
+                    <th scope="col" class="col-pick"><span class="sr-only">Select</span></th>
+                    <th scope="col">Account</th>
+                    <th scope="col">Group</th>
+                    <th scope="col">Session</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="accounts"></tbody>
+              </table>
+            </div>
+            <div id="cards" class="cards hidden" role="list" aria-label="Saved accounts"></div>
+          </div>
+          <p id="empty" class="empty hidden">No accounts yet. Choose “Add account…” and log in once in the window that opens.</p>
+        </div>
+      </section>
+
+      <!-- Windows -->
+      <section id="view-windows" class="view hidden" aria-labelledby="h-windows">
+        <h1 id="h-windows" tabindex="-1">Windows</h1>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Arrange clients</h2>
+          </div>
+          <div class="actions-grid">
+            <div class="action"><button id="w-tile" class="btn">Tile</button><p>Spread the windows out with as little overlap as possible.</p></div>
+            <div class="action"><button id="w-cascade" class="btn">Cascade</button><p>Stack the windows diagonally.</p></div>
+            <div class="action"><button id="w-minimize" class="btn">Minimize all</button><p>Minimize every client window.</p></div>
+            <div class="action"><button id="w-restore" class="btn">Restore all</button><p>Bring every window back and arrange them.</p></div>
+            <div class="action"><button id="w-next" class="btn">Next client</button><p>Switch to the next client window.</p></div>
+            <div class="action"><button id="w-gather" class="btn">Gather on this screen</button><p>Move every window to the monitor your mouse is on, then arrange them the way you last did.</p></div>
+          </div>
+          <div class="fields compact">
+            <label class="field">
+              <span class="field-label">Tile columns</span>
+              <input id="tile-columns" type="number" class="mono" min="0" max="12" step="1" aria-describedby="tile-help">
+              <span id="tile-help" class="field-help">0 picks the number automatically.</span>
+            </label>
+          </div>
+          <figure class="tile-preview">
+            <svg id="tile-preview" viewBox="0 0 320 180" role="img" aria-labelledby="tile-caption"></svg>
+            <figcaption id="tile-caption" class="note"></figcaption>
+          </figure>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Global hotkeys</h2>
+          </div>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Use global hotkeys</span>
+              <span class="setting-help">Hotkeys work from any program while altdock runs, and only affect Roblox windows altdock started.</span>
+            </span>
+            <input id="hk-enabled" type="checkbox" class="switch">
+          </label>
+          <div class="fields hotkeys">
+            <label class="field"><span class="field-label">Tile</span><input id="hk-tile" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span class="field-label">Cascade</span><input id="hk-cascade" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span class="field-label">Minimize all</span><input id="hk-minimize" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span class="field-label">Restore all</span><input id="hk-restore" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span class="field-label">Next client</span><input id="hk-next" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span class="field-label">Gather on the mouse’s screen</span><input id="hk-gather" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <p id="hk-status" class="note" aria-live="polite"></p>
+          <p class="note">Use Ctrl, Alt, Shift or Win plus a letter, digit or F1–F12.</p>
+        </div>
+      </section>
+
+      <!-- Performance -->
+      <section id="view-performance" class="view hidden" aria-labelledby="h-performance">
+        <h1 id="h-performance" tabindex="-1">Performance</h1>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Graphics</h2>
+          </div>
+          <div class="fields compact">
+            <label class="field">
+              <span class="field-label">FPS cap</span>
+              <input id="fps" type="number" class="mono" min="1" max="1000" step="1">
+            </label>
+          </div>
+          <label class="setting">
+            <span class="setting-text"><span class="setting-name">Simpler graphics</span></span>
+            <input id="potato" type="checkbox" class="switch">
+          </label>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Apply automatically on every start</span>
+              <span class="setting-help">Also covers new Roblox versions after an update.</span>
+            </span>
+            <input id="lowres_auto" type="checkbox" class="switch">
+          </label>
+          <div class="button-row">
+            <button id="lowres" class="btn">Apply now</button>
+            <button id="restore" class="btn ghost">Restore defaults</button>
+          </div>
+          <p class="note">Changes apply to Roblox clients started afterwards.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Roblox build</h2>
+          </div>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Start every account on Roblox’s production channel</span>
+              <span class="setting-help">Roblox puts some accounts in test channels, each with its own build. Launching such an account makes Roblox switch builds and close every other client. This starts all accounts on the normal build so they can run together.</span>
+            </span>
+            <input id="pin_production" type="checkbox" class="switch">
+          </label>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Start Roblox from its production folder directly</span>
+              <span class="setting-help">Windows’ Roblox link often points at a test-channel build, so every account starts on the wrong build and Roblox switches, closing the others. This runs the production build’s own launcher from its folder. Needs the production channel option above.</span>
+            </span>
+            <input id="direct_launch" type="checkbox" class="switch">
+          </label>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Remove old Roblox versions before starting (experimental)</span>
+              <span class="setting-help">Deletes older Roblox player versions that nothing is using. Roblox Studio is never touched. Off by default: if Roblox switches between two builds, deleting one only makes it download it again.</span>
+            </span>
+            <input id="remove_old_versions" type="checkbox" class="switch">
+          </label>
+        </div>
+      </section>
+
+      <!-- Discord alerts -->
+      <section id="view-alerts" class="view hidden" aria-labelledby="h-alerts">
+        <h1 id="h-alerts" tabindex="-1">Discord alerts</h1>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Alerts</h2>
+          </div>
+          <label class="setting">
+            <span class="setting-text"><span class="setting-name">Send alerts to Discord</span></span>
+            <input id="alerts-enabled" type="checkbox" class="switch">
+          </label>
+          <label class="setting">
+            <span class="setting-text"><span class="setting-name">Also tell me about every relaunch</span></span>
+            <input id="alerts-relaunch" type="checkbox" class="switch">
+          </label>
+          <p class="note">altdock sends an alert when:</p>
+          <ul class="checklist">
+            <li>an account’s session expires</li>
+            <li>an account is stopped (for example, signed in elsewhere) or gives up retrying</li>
+            <li>the internet was down for a few minutes</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Webhook</h2>
+          </div>
+          <div class="webhook">
+            <label class="field grow">
+              <span class="field-label">Webhook URL</span>
+              <input id="alerts-webhook" type="password" class="mono" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/…" aria-describedby="alerts-help">
+            </label>
+            <div class="button-row tight">
+              <button id="alerts-save" class="btn">Save webhook</button>
+              <button id="alerts-test" class="btn">Send test</button>
+              <button id="alerts-remove" class="btn ghost">Remove</button>
+            </div>
+          </div>
+          <p id="alerts-status" class="note" aria-live="polite"></p>
+          <p id="alerts-help" class="note">In Discord, open the channel settings, then Integrations, Webhooks, New Webhook, and copy the webhook URL. altdock stores it sealed, like your logins, and never shows it again.</p>
+        </div>
+      </section>
+      <!-- Activity -->
+      <section id="view-activity" class="view hidden" aria-labelledby="h-activity">
+        <h1 id="h-activity" tabindex="-1">Activity</h1>
+        <div class="panel activity">
+          <div class="log-tools">
+            <label class="field">
+              <span class="sr-only">Filter the log</span>
+              <input id="log-filter" type="text" autocomplete="off" spellcheck="false" placeholder="Filter lines…">
+            </label>
+            <label class="check"><input id="log-follow" type="checkbox" checked><span>Follow newest</span></label>
+            <button id="log-copy" class="btn" type="button" title="Copy the lines shown here, with names hidden when privacy mode is on">Copy log</button>
+          </div>
+          <pre id="log" class="log" role="log" aria-label="Activity log" tabindex="0"></pre>
+          <p id="logcount" class="note" role="status"></p>
+          <p id="logpath" class="note path mono"></p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <div id="sr-live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

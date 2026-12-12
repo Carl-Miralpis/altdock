@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build output and runtime files
+build/
+dist/
+release/
+*.spec
+!packaging/altdock.spec
+*.sha256
+*.exe
+*.lock
+*.log
+*.tmp
+
+# Never commit local data, secrets or exports
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.cookie
+*.pem
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
